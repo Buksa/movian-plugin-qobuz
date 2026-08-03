@@ -1,0 +1,15 @@
+{
+  "type": "ecmascript",
+  "apiversion": 2,
+  "id": "qobuz",
+  "file": "qobuz.js",
+  "showtimeVersion": "5.0.0",
+  "version": "0.1.0",
+  "author": "Buksa",
+  "title": "Qobuz",
+  "icon": "logo.png",
+  "category": "music",
+  "synopsis": "Qobuz Hi-Res music streaming",
+  "description": "<p>Unofficial Qobuz plugin for Movian. Requires a paid Qobuz subscription and an App ID / App Secret pair entered in the plugin settings.</p>",
+  "homepage": "https://github.com/Buksa/movian-plugin-qobuz"
+}

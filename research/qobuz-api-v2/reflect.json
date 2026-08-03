@@ -1,0 +1,17 @@
+{
+  "deltaAngles": [
+    "Resolve the app_id/user_auth_token transport conflict: F1[10] claims both header+query parameter are required, F6[10] claims header-only for authenticated requests, F5[8] claims query-only. Need to read the actual HTTP request construction in streamrip/qobuz-dl/minim to determine which clients send app_id where — specifically check whether app_id appears in both session.headers AND per-request params dict, or only in one. This directly affects whether the Movian plugin should send X-App-Id as a header, include app_id as a query param, or both.",
+    "Document the user/login endpoint completely: HTTP method, full JSON response shape (not just user_auth_token field), token lifetime and invalidation behavior, and whether any refresh endpoint exists. Currently only F1[9] covers this with a single minim source, and it omits the response shape and token lifecycle. Also need to confirm whether login requires signing or not — F1[9] says no signing but this needs cross-verification.",
+    "Determine whether the CMAF (/session/start + /file/url) or legacy (/track/getFileUrl) path is what the Movian plugin should target. F4[7-8] documents CMAF from qbz but F4[5] documents legacy direct-URL from streamrip. Need to understand: does the server still serve legacy responses for format_id 5/6/7, or has everything moved to CMAF? What determines which path is used?",
+    "Verify catalog/search vs per-type endpoints (track/search, album/search): F5[6] documents catalog/search with a type parameter from qobuz-rest-api (2026), while F5[2,9] documents separate album/search and track/search from python-qobuz (2021). Need to determine which endpoint pattern the current API actually supports and whether they return identical response shapes."
+  ],
+  "openQuestions": [
+    "Token lifetime and invalidation: How long does user_auth_token remain valid? Does it expire after a fixed duration, on logout, on concurrent session, or never? No source documents this.",
+    "Refresh mechanism: Is there an endpoint to refresh/extend the token, or must the client re-login? Not addressed by any finding.",
+    "CMAF vs legacy path selection: What determines whether the API returns a direct URL (legacy) vs encrypted segments (CMAF)? Is it client-controlled via headers/params, or server-determined based on account tier/format_id?",
+    "user/login full response shape: Beyond user_auth_token, what other fields does the login response contain (user ID, subscription tier, etc.)?",
+    "Generic signing for catalog endpoints: The Shanling docs describe a generic signing algorithm, but F5[12] says catalog endpoints do NOT require signing. Need to confirm: are catalog endpoints unsigned, or do they use the generic algorithm described in F1[1-2]?",
+    "The 44-character base64 suffix stripped during app_secret derivation: Is this value consistent across bundle versions, or does it change with each deployment?",
+    "HTTP error codes for expired tokens, suspended accounts, and regional DRM blocks on track/getFileUrl: Not documented."
+  ]
+}

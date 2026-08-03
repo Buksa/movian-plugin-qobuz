@@ -1,0 +1,12 @@
+{
+  "briefContext": "Research the unofficial Qobuz web API v0.2 wire protocol (base: qobuz.com/api.json/0.2/) for building a read-only music streaming client in ES5.1. Cover request signing, auth token transport, login, track/getFileUrl, catalog endpoints, and app_id/app_secret extraction from maintained open-source clients.",
+  "angles": [
+    "Request signing algorithm: reconstruct the exact pre-hash string, parameter sorting/template rules, timestamp format (integer vs float seconds), and transport mechanism (query param vs header) by cross-referencing streamrip, qbz, Kodi plugin, minim, and other active clients. Focus on resolving the disputed points from prior research.",
+    "App ID and user_auth_token transport: determine definitively whether app_id travels as X-App-Id header, query parameter, or both, and same for user_auth_token (X-User-Auth-Token header vs query param). Read actual working client code that demonstrably hits these endpoints successfully.",
+    "Login endpoint (user/login): HTTP method, exact parameter set, full JSON response shape, token lifetime, invalidation behavior, and whether any refresh mechanism exists. Resolve the prior pass claim that login is GET.",
+    "track/getFileUrl endpoint: exact parameter set, full JSON response shape for format_id values 5, 6, 7, and 27. Distinguish direct-file vs encrypted/segmented-streaming responses. Document precise conditions under which format_id 27 fails or degrades (geo-restriction, DRM, etc.).",
+    "Catalog endpoints (catalog/search, album/get, album/getFeatured): exact parameter sets, pagination mechanics (offset/limit, cursor, etc.), full JSON response shapes, and which fields are guaranteed vs optional.",
+    "App ID / App Secret extraction pipeline from play.qobuz.com bundle: exact current regex patterns, the seed/info/extras concatenation and base64 derivation steps, how often these values rotate in practice, and whether any documented stable public app_id/app_secret pair still works today.",
+    "Cross-client comparison and freshness audit: survey all found Qobuz clients (streamrip, qobuz-dl, qbz, Kodi plugin.audio.qobuz, minim, and newer ones), identify which are actively maintained (last 18 months), flag where clients disagree on protocol details, and judge which implementation is most likely current and why."
+  ]
+}
